@@ -62,7 +62,7 @@ webview, no tracing garbage collector, and no actor dependency in the simulation
 
 **Status (2026-10-30): implementation candidate, not yet executable-verified.**
 The repository uses only the currently admitted native *scalar* ABI. It does
-**not** claim that source-level inverted SoA collections, parallel Oreslang Tasks,
+**not** claim that source-level inverted SoA collections, parallel AttoLang Tasks,
 collision islands, rendering APIs, or hard-real-time WCET proofs are implemented.
 
 ### Separation of responsibilities
@@ -75,7 +75,7 @@ collision islands, rendering APIs, or hard-real-time WCET proofs are implemented
 | Rendering/UI | Qt 6 + `ui/Main.qml` | May allocate; never runs in the simulation thread |
 
 The C++ adapter owns **storage and scheduling**, not the physics formulas. All
-live physics calls are linked against actual compiler-generated Oreslang symbols.
+live physics calls are linked against actual compiler-generated AttoLang symbols.
 This simulation candidate targets **192 independent bouncing circles with gravity and wall
 collisions**; integrated body-to-body collision response is **not implemented**. The simulation is
 fixed-point (1/256 pixel) to avoid floating-point portability variability.
@@ -99,7 +99,7 @@ cmake --build build/headless --parallel 2
 ctest --test-dir build/headless --output-on-failure
 ```
 
-The build **must fail** if real Oreslang compilation, the required guest ABI
+The build **must fail** if real AttoLang compilation, the required guest ABI
 symbols, Clang IR compilation, native linking, or runtime assertions fail.
 It never falls back to stand-in physics implemented in another language.
 
@@ -130,7 +130,7 @@ A fixed-point update is never retried merely because rendering is late.
 
 See [real-time acceptance gates](docs/REALTIME.md) for the criteria required
 before any hard-RT claim; [LLVM gaps](docs/LLVM_GAPS.md) tracks the path to
-Oreslang-owned inverted SoA, structured tasks and native multi-body physics.
+AttoLang-owned inverted SoA, structured tasks and native multi-body physics.
 
 ### Build discipline
 
